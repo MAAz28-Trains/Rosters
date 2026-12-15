@@ -1,0 +1,9 @@
+﻿window.addTrain = function(k, cfg) {
+  window.fullRosterAdded?.delete(Number(k));
+  const dec = {
+    tsu2: { factoryScope: "SoundTraxx Tsunami2 reference", volumeScope: "Tsunami2 individual mixer CVs (CV128 master = 130).", cv: [["1","Short address","3","Backup short address"],["2","Start voltage","2–4","Smooth creep at SS1"],["3 / 4","Accel / Decel","15 / 12","Smooth starts & stops"],["5 / 6","Vmax / Vmid","145 / 75","Tune CV5 on STT"],["17 / 18","Long address",cfg.addr+"","Active 4-digit address"],["29","Configuration","34 or 38","Long addr + 28/128 steps"],["128","Master volume","130","Keep 120–140 for N scale"]], volume: [["129","Airhorn","165"],["130","Bell","85"],["131","Prime mover","150"],["132","Air compressor","75"],["137","Coupler","120"],["138","Train brake","115"],["139","Brake squeal","95"],["144","Steam gen","110"]] },
+    esu5: { factoryScope: "ESU LokSound 5 reference", volumeScope: "ESU Sound Slot volumes (Index CV31=16, CV32=1; CV63 master = 130/192).", cv: [["1","Short address","3","Backup short address"],["2","Start voltage","2–4","Smooth creep at SS1"],["3 / 4","Accel / Decel","12–20 / 10–18","Smooth starts & stops"],["5 / 6","Vmax / Vmid","180–220 / 85–110","Tune CV5 on STT"],["17 / 18","Long address",cfg.addr+"","Active 4-digit address"],["29","Configuration","34 or 38","Long addr + 28/128 steps"],["31 / 32","Index registers","16 / 0","Set before SoundCVs"]], volume: [["259","Prime mover","128"],["275","Air horn","140"],["283","Bell","100"],["299","Dynamic brake","90"],["307","Radiator fans","85"],["315","Coupler","110"],["363","Air compressor","95"],["427","Ind. brake","105"]] }
+  }[cfg.decType] || {};
+  if (cfg.eraRuns) operatingExamples[String(k)] = cfg.eraRuns; window.b2Profile[String(k)] = Object.assign({ auditedBatch02: true, batch4: true, long: cfg.addr > 127, address: cfg.addr, addressText: cfg.addr + " (Long address)", photoScope: "prototype", tuningNotes: [] }, dec, cfg);
+};
+
