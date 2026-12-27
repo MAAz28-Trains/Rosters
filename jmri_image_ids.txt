@@ -1,0 +1,6 @@
+# JMRI roster IDs to import - one per line
+N TRE 126
+N TRE 1007
+N JR East E001-1
+N JR East E001-3
+N JR East E001-10
