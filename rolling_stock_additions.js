@@ -104,6 +104,57 @@ addRollingStock({
   comments: "N Scale Micro-Trains MTL 04900730 NADX Nestle Baby Ruth #8 40' Wood Reefer #6266"
 }, "images/n_micro_trains_04900730_nadx-6266_reefer.jpg");
 
+// 1. Roundhouse Mars / Snickers 36' Old-Timer Billboard Reefer - added 2026-12-29
+addRollingStock({
+  scale: "N", kind: "Reefer", road: "MWEX", number: "1023",
+  model: "Mars Snickers 36' Old-Timer Wood Billboard Reefer",
+  mfg: "Roundhouse", catalog: "Roundhouse 8701",
+  desc: "Silver/gray wood-sheathed sides, brown ends & roof, MARS SNICKERS lettering with 'When You Crave Good Candy' slogan, Rapido couplers",
+  length: "36'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8701 — 36' Old-Timer Wood Billboard Reefer, Mars / Snickers #1023 (MWEX), archbar trucks, truss rods."
+}, "images/n_roundhouse_8701_mwex-1023_reefer.jpg");
+
+// 2. Roundhouse Southern Pacific / Railbox 50' Boxcar - added 2026-12-29
+addRollingStock({
+  scale: "N", kind: "Boxcar", road: "SP", number: "16719",
+  model: "Southern Pacific (Railbox) 50' Exterior-Post Boxcar",
+  mfg: "Roundhouse", catalog: "Roundhouse 8924",
+  desc: "Yellow body, black sliding door, black Railbox logo & 'The nationwide boxcar pool' lettering, roller bearing trucks, Rapido couplers",
+  length: "50'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8924 — 50' FMC Exterior-Post Boxcar, Southern Pacific Railbox patch #16719 (SP)."
+}, "images/n_roundhouse_8924_sp-16719_boxcar.jpg");
+
+// 3. Roundhouse CSXT / Railgon 50' Gondola (#360105) - added 2026-12-29
+addRollingStock({
+  scale: "N", kind: "Gondola", road: "CSXT", number: "360105",
+  model: "CSX Transportation (Railgon) 50' Mill Gondola",
+  mfg: "Roundhouse", catalog: "Roundhouse 8850",
+  desc: "Black body, yellow ends & sill stripe, yellow Railgon logo & 'Nationwide gondola pool' lettering, roller bearing trucks, Rapido couplers",
+  length: "50'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8850 — 50' Mill Gondola, CSXT Railgon patch #360105 (CSXT)."
+}, "images/n_roundhouse_8850_csxt-360105_gondola.jpg");
+
+// 4. Roundhouse CSXT / Railgon 50' Gondola (#310118) - added 2026-12-29
+addRollingStock({
+  scale: "N", kind: "Gondola", road: "CSXT", number: "310118",
+  model: "CSX Transportation (Railgon) 50' Mill Gondola",
+  mfg: "Roundhouse", catalog: "Roundhouse 8850",
+  desc: "Black body, yellow ends & sill stripe, yellow Railgon logo & 'Nationwide gondola pool' lettering, roller bearing trucks, Rapido couplers",
+  length: "50'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8850 — 50' Mill Gondola, CSXT Railgon patch #310118 (CSXT)."
+}, "images/n_roundhouse_8850_csxt-310118_gondola.jpg");
+
+// 5. Roundhouse Burlington Northern / Railgon 50' Gondola - added 2026-12-29
+addRollingStock({
+  scale: "N", kind: "Gondola", road: "BN", number: "350419",
+  model: "Burlington Northern (Railgon) 50' Mill Gondola",
+  mfg: "Roundhouse", catalog: "Roundhouse 8852",
+  desc: "Black body, yellow ends & sill stripe, yellow Railgon logo & 'Nationwide gondola pool' lettering, roller bearing trucks, Rapido couplers",
+  length: "50'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8852 — 50' Mill Gondola, Burlington Northern Railgon patch #350419 (BN)."
+}, "images/n_roundhouse_8852_bn-350419_gondola.jpg");
+
+
 // === AUTO-LINK MISSING ROLLING STOCK IMAGES ===
 (function attachMissingImages() {
   const rosterList = typeof data !== "undefined" ? data : window.data; if (!Array.isArray(rosterList)) return;
