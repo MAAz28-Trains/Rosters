@@ -247,7 +247,7 @@
     for(const [cv,label] of cvMap.values())if(!all.has(String(cv))&&!volumeMap.has(String(cv)))all.set(String(cv),label);
     const rows=[...all].sort((a,b)=>parseInt(a[0],10)-parseInt(b[0],10)).map(([cv,label])=>{
       const r=cvMap.get(cv),target=p.p4TuningTargets?.[cv];
-      const owner=k===6&&cv==='3'?'10 (owner preference)':k===6&&cv==='4'?'0 (owner preference)':'';
+      const owner=k===6&&cv==='3'?'10 (my preference)':k===6&&cv==='4'?'0 (my preference)':'';
       const name=({'227':'Automatic warning and start/stop flags','245':'Startup recording / system flags','246':'System flags / smoke startup','203':family==='diesel'?'Load sensitivity / '+(sheetRows[cv]?.[1]||r?.[1]||label):undefined})[cv]||sheetRows[cv]?.[1]||r?.[1]||label;
       const guidance=target?.[1]||((['180','185','203','223','224','227'].includes(cv)&&!(family==='steam'&&cv==='203'))?'':(standard[cv]||special(cv,name)||(r?r5Useful(r[3]):'')));
       return [cv,name,cv==='67–94'?(sheet?'See individual speed table':'—'):def(cv),'—',owner||target?.[0]||'',guidance];

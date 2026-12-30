@@ -127,7 +127,7 @@ addTrain(69, {
 "refs": [["Wikipedia — ALCO FA-2 specifications & production history","wikipedia.org"],["The Diesel Shop — ALCO FA-2 technical data & SP&S/BN roster","thedieselshop.us"],["American-Rails — ALCO FA-2 & Burlington Northern merger roster","american-rails.com"]],
 "decoderRefs": [["Digitrax DH126D 1.5 A Wired Mobile Decoder Manual","digitrax.com"]],
 "owned": [["Scale / Maker","N (1:160) · Model Power (Mehano, Yugoslavia)"],["Model","ALCO FA-2 (#804 · Early BN Cascade Green & Black)"],["Decoder","Digitrax DH126D (1.5 A Silent Motor & FX3 Lighting Decoder)"],["DCC Address","804 (Long Address · CV17=195, CV18=36, CV29=34/38)"]],
-"speeds": [["Design maximum","65–75 mph depending on gearing (65 mph at 74:18 standard freight gearing)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","60 scale mph mainline freight / 15 scale mph yard."],["Mainline cruise","35–55 scale mph mainline freight / 25–35 mph on Columbia Gorge / mountain grades."],["Station / yard / coupling","5–10 scale mph yard/turnouts; 2–4 scale mph coupling."],["Measured model speed","No STT speed anchors recorded in December 1, 2026 snapshot; time over a measured section."]],
+"speeds": [["Design maximum","65–75 mph depending on gearing (65 mph at 74:18 standard freight gearing)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","60 scale mph mainline freight / 15 scale mph yard."],["Mainline cruise","35–55 scale mph mainline freight / 25–35 mph on Columbia Gorge / mountain grades."],["Station / yard / coupling","5–10 scale mph yard/turnouts; 2–4 scale mph coupling."],["Measured model speed","Time over a measured track section."]],
 "service": [["1970–1973 (Early BN)","Pacific Northwest mainline & branchline freight across former SP&S, GN, and NP corridors"],["Consist pairing","Operated in A-B, A-B-A, or mixed early-BN merger lashups alongside F-units, GP9s, and RS-3s"],["Layout role","Early-1970s Burlington Northern merger transition freight cab unit"]],
 "eraRuns": [
 { "role": "1970–1973 · Early BN Merger Rainbow / Cascade Green Northwest Freight", "identity": "Freshly repainted Cascade Green ALCO FA-2 #804 (ex-SP&S #862) leading mixed SP&S, GN, NP, CB&Q, and new BN freight cars.", "cars": "Pacific Northwest bulkhead lumber flatcars, 50ft exterior-post boxcars, woodchip hoppers, mechanical reefers & BN Cascade Green caboose.", "prototype": "3,200–4,800 hp A-B and A-B-A ALCO FA-2/FB-2 sets working Portland–Spokane and Oregon Trunk freights until early-1970s retirement.", "model": "Pair #804 with an FB-2 booster or early BN GP9/F7 and cruise at 35–55 scale mph on mainline freight.", "evidence": ["thedieselshop.us","american-rails.com"] },
@@ -157,7 +157,7 @@ addTrain(69, {
 ],
 "design": "65 mph (74:18 FA-2)", "top": "60 mph freight / 15 yard", "cruise": "35–55 mph mainline freight",
 "anchors": [],
-"anchorNote": "No STT anchors recorded in December 1, 2026 snapshot. Time over a measured track section to calibrate CV2/CV6/CV5.",
+"anchorNote": "Time over a measured track section to calibrate CV2/CV6/CV5.",
 "calibrationNote": "Unmeasured in Dec 1, 2026 STT snapshot; tune CV2 for smooth Mehano motor start and CV5 for ~60 scale mph freight ceiling.",
 "photoCaption": "Model Power / Mehano N — Burlington Northern ALCO FA-2 #804",
 "decoderNote": "Digitrax DH126D 1.5 A wired mobile decoder (silent motor & FX3 lighting; Manufacturer ID 129).",

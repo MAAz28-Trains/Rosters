@@ -175,3 +175,22 @@ body{color:#1c3037;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.ca
  .r6-flow>#r-run{order:1}
  .era-run-columns{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+/* Full-roster detail media: keep even very long trainset avatars within their panel.
+   Only the full-roster media block is affected; card/list thumbnails are unchanged. */
+.full-roster-media{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:8px}
+.full-roster-media .full-roster-photo{display:block;min-width:0;width:100%;padding:0;overflow:hidden;background:#fff}
+.full-roster-media .full-roster-photo img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain}
+.full-roster-media .tdr-avatar{display:block;width:auto;max-width:100%;height:auto;object-fit:contain;margin:0 auto}
+
+/* Gold Standard articulated-trainset detail presentation; scoped to the opt-in profile. */
+.tdr .r8-owned-media.trainset-media{float:none;width:100%;max-width:100%;margin:0 0 10px;min-width:0}
+.tdr .trainset-media .tdr-reference-image img{display:block;width:100%;max-width:100%;height:auto;max-height:230px;object-fit:contain;margin:auto}
+.tdr .tdr-owned .trainset-media img.tdr-avatar{display:block;width:auto;height:auto;max-width:100%;max-height:none;object-fit:contain;margin:6px auto}
+.linked-trainset-units{display:grid;grid-template-columns:repeat(3,minmax(125px,1fr));gap:6px;min-width:390px}
+.linked-trainset-car{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-width:0;padding:6px 4px;background:white;border:1px solid #b6c6c8;border-radius:6px;text-align:center;font-size:12px;color:#244b59}
+.linked-trainset-car img{display:block;width:100%;height:54px;object-fit:contain}
+.linked-trainset-car b{font-size:14px}
+.linked-trainset-car[aria-current="true"]{background:#e8f0ed;border:2px solid #244b59;color:#244b59;opacity:1;cursor:default}
+.linked-trainset-car:not(:disabled):hover{border-color:#244b59;background:#f0f6f5}
+.linked-trainset-group{text-align:center;font-weight:650;color:#46646d;font-size:12px;border-top:1px solid #b6c6c8;margin:4px 0;padding:3px}

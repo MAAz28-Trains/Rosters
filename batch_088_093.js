@@ -316,7 +316,7 @@ addTrain(91, {
 "refs": [["IRICEN High-Speed Rail Technical Compendium — SNCF TGV Sud-Est Specifications","iricen.gov.in"],["Kato Japan — N-Scale SNCF TGV Sud-Est #10-2083 Product Reference","katomodels.com"]],
 "decoderRefs": [["ESU 59827 LokPilot 5 Micro DCC 6-Pin Direct (NEM 651) Product Page","esu.eu"],["ESU LokPilot 5 Family Instruction Manual","esu.eu"]],
 "owned": [["Scale / Maker","N (1:160) · Kato #10-2083 (Set #84 'Dieppe')"],["Model","TGV Sud-Est Motorized Power Car (#23115 / #84 · Original Orange Livery)"],["Decoder","ESU #59827 LokPilot 5 Micro DCC 6-Pin Direct NEM 651 (Motor & Lighting — Non-Sound)"],["DCC Address","3115 (Shared Trainset Address with Sound End Car Index 92 · CV17=204, CV18=43, CV29=34/38)"]],
-"speeds": [["Design maximum","270 km/h (168 mph) as built / 300 km/h (186 mph) post-rebuild."],["Railroad-authorized max","LGV Sud-Est cab-signal limits govern (270–300 km/h on high-speed line; 160–220 km/h on classic lines)."],["Recommended model top","120–150 scale mph on wide-radius mainline curves (reduce to 60–80 mph on tight N-scale curves)."],["Mainline cruise","90–130 scale mph open mainline / 50–70 scale mph terminal approaches."],["Measured model speed","No STT anchors recorded in December 1, 2026 snapshot; verify directional polarity with end car #92."]],
+"speeds": [["Design maximum","270 km/h (168 mph) as built / 300 km/h (186 mph) post-rebuild."],["Railroad-authorized max","LGV Sud-Est cab-signal limits govern (270–300 km/h on high-speed line; 160–220 km/h on classic lines)."],["Recommended model top","120–150 scale mph on wide-radius mainline curves (reduce to 60–80 mph on tight N-scale curves)."],["Mainline cruise","90–130 scale mph open mainline / 50–70 scale mph terminal approaches."],["Measured model speed","Coordinate directional polarity with end car #92."]],
 "service": [["1981–1990s (SNCF)","Paris–Lyon–Marseille–Geneva LGV Sud-Est high-speed express passenger service"],["Layout role","Motorized lead/tail power car of complete articulated SNCF TGV Sud-Est Set #84"]],
 "eraRuns": [
 { "role": "1981–1995 · SNCF LGV Sud-Est Original Orange High-Speed Express", "identity": "SNCF TGV Sud-Est Set #84 'Dieppe' (#23115) in original orange, white, and charcoal livery operating as a complete articulated trainset.", "cars": "8 articulated intermediate TGV Sud-Est trailers (1st class, bar-buffet car, 2nd class) + dummy sound-equipped end power car (Index 92).", "prototype": "270 km/h (168 mph) high-speed passenger service connecting Paris Gare de Lyon and Lyon in 2 hours.", "model": "Run as a complete coupled trainset on address 3115 (both ESU 59827 motor car and ESU 58823 sound car share address 3115).", "evidence": ["iricen.gov.in","katomodels.com"] }
@@ -341,7 +341,7 @@ addTrain(91, {
 ],
 "design": "168–186 mph (270–300 km/h)", "top": "120–150 mph (curve-dependent)", "cruise": "90–130 mph mainline",
 "anchors": [],
-"anchorNote": "No STT speed anchors recorded in December 1, 2026 snapshot; verify directional lighting sync with end car Index 92.",
+"anchorNote": "Coordinate directional lighting with end car #92.",
 "calibrationNote": "Unmeasured in Dec 1, 2026 STT snapshot; run CV54=0 + F1 BEMF calibration and confirm white/red head/tail lights match end car Index 92.",
 "photoCaption": "Kato N #10-2083 — SNCF TGV Sud-Est Set #84 'Dieppe' Motorized Power Car #23115",
 "decoderNote": "ESU #59827 LokPilot 5 Micro DCC 6-Pin Direct NEM 651 (Manufacturer ID 151) · Motor & lighting decoder programmed to shared address 3115.",

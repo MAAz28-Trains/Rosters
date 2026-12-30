@@ -1013,7 +1013,7 @@ addTrain(58, {
   rec: [["Address","CV17 / 18 / 29","353 · Long address (CV17=193, CV18=97)","Active 4-digit address (353)"],["Top speed","CV5 / CV6","170 / 85","Caps SS126 around ~70 scale mph"]],
   forms: [{ label: "1966–1971 Santa Fe Warbonnet #353 Secondary Streamliner", direction: "left", units: [["#353","GE #353 · Warbonnet","lead",58],["Baggage","ATSF Stainless","box",null],["Coach","ATSF Corrugated","box",null],["Diner","ATSF Corrugated","box",null],["Sleeper","ATSF 10-6","box",null]], groups: [[1,"Warbonnet GE power"],[4,"Late-1960s ATSF stainless passenger block"]], note: "Matches the Warbonnet livery carried by Santa Fe #353 from 1966 to 1971." }],
   design: "75 mph (U36B)", top: "70 mph", cruise: "50–65 mph", anchors: [],
-  anchorNote: "No STT snapshot recorded yet; tune CV5 so SS126 tops out near ~70 scale mph.", calibrationNote: "Set CV2=3, CV5=170, CV6=85 for smooth Bachmann GE throttle response.",
+  anchorNote: "Tune CV5 so SS126 tops out near 70 scale mph.", calibrationNote: "Set CV2=3, CV5=170, CV6=85 for smooth Bachmann GE throttle response.",
   photoCaption: "Prototype reference — Santa Fe #353 (Warbonnet)", decoderNote: "Digitrax DH126D wired non-sound motor & lighting decoder.",
   saved: [["F0","Light"],["F6","Switching Speed"]], fnFactory: ["Directional Headlights","Function 1","Function 2","—","—","—","Switching Speed (CV54)"], functionNotes: { F0: "Directional headlights.", F6: "Switching speed when CV54=1." },
   choice: [{ cv: "CV54 / CV57", title: "Digitrax Switching & BEMF Settings (DH126D)", rows: [["CV54 = 1","Enable F6 Switching Speed","Halves speed on F6"],["CV57 = 6","Digitrax BEMF Stabilization","Default smooth speed control"]] }],
@@ -1406,7 +1406,7 @@ addTrain(64, {
 "refs": [["Wikipedia — EMD F40PH specifications & production history","wikipedia.org"],["Santa Fe FP45 #5941 renumbering & history roster","trainweb.us"]],
 "decoderRefs": [["Digitrax DH126D 1.5 A Wired Mobile Decoder Manual","digitrax.com"]],
 "owned": [["Scale / Maker","N (1:160) · Model Power #7544"],["Model","EMD F40PH (#5941 · Commercial ATSF Warbonnet Decoration)"],["Decoder","Digitrax DH126D (1.5 A Silent Motor & FX3 Lighting Decoder)"],["DCC Address","5941 (Long Address · CV17=215, CV18=53, CV29=34/38)"]],
-"speeds": [["Design maximum","103–110 mph (F40PH class 57:20 passenger gearing reference)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","80 scale mph on open mainline passenger runs."],["Mainline cruise","55–75 scale mph passenger service; 40–55 mph on mountain grades."],["Station / yard / coupling","10–20 scale mph platform approach; 5–10 mph yard/turnouts; 2–4 mph passenger coupling."],["Measured model speed","No STT speed anchors recorded in December 1, 2026 snapshot; time over a measured section."]],
+"speeds": [["Design maximum","103–110 mph (F40PH class 57:20 passenger gearing reference)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","80 scale mph on open mainline passenger runs."],["Mainline cruise","55–75 scale mph passenger service; 40–55 mph on mountain grades."],["Station / yard / coupling","10–20 scale mph platform approach; 5–10 mph yard/turnouts; 2–4 mph passenger coupling."],["Measured model speed","Time over a measured track section."]],
 "service": [["Layout passenger role","Santa Fe Warbonnet passenger train lead unit (standing in for Santa Fe FP45 #5941 or excursion specials)"],["Prototype #5941 service","Super Chief, El Capitan, San Francisco Chief (1967–1971) and fast intermodal/Super C freight (1971–1989)"],["Layout role","Streamlined Warbonnet cowl passenger locomotive"]],
 "eraRuns": [
 { "role": "1970–1971 · Santa Fe Pre-Amtrak Warbonnet Streamliner Stand-In", "identity": "Warbonnet cowl #5941 leading Santa Fe stainless-steel passenger trains on the Super Chief / El Capitan corridor.", "cars": "Budd stainless-steel baggage, Hi-Level El Capitan chair cars, Pleasure Dome / Sky Lounge, diner & 10-6 Pullman sleepers.", "prototype": "Prototype ATSF #5941 (FP45) hauled flagship Santa Fe streamliners at 70–90 mph prior to May 1971.", "model": "Operate #5941 on a Warbonnet streamlined consist at 55–75 scale mph on open mainline.", "evidence": ["trainweb.us"] },
@@ -1425,7 +1425,7 @@ addTrain(64, {
 ],
 "rec": [
 ["Address","CV17=215 / CV18=53","5941 · Long address (CV29=34 or 38)","Active 4-digit address (5941)"],
-["Speed curve","CV2 / CV6 / CV5","Calibrate smooth crawl and ~80 scale mph ceiling","No STT snapshot recorded; verify both directions on bench"],
+["Speed curve","CV2 / CV6 / CV5","Calibrate smooth crawl and ~80 scale mph ceiling","Calibrate in both directions."],
 ["Momentum","CV3=4 / CV4=4","Mild passenger acceleration & braking momentum","Smooths starts and station stops on silent motor drive"],
 ["BEMF Stabilization","CV57 = 6","Digitrax Scaleable Speed Stabilization","Maintains steady speed on grades and curves"]
 ],
@@ -1435,7 +1435,7 @@ addTrain(64, {
 ],
 "design": "103–110 mph (F40PH ref)", "top": "80 mph", "cruise": "55–75 mph",
 "anchors": [],
-"anchorNote": "No STT anchors recorded in December 1, 2026 snapshot. Time over a measured track section to calibrate CV2/CV6/CV5.",
+"anchorNote": "Time over a measured track section to calibrate CV2/CV6/CV5.",
 "calibrationNote": "Unmeasured in Dec 1, 2026 STT snapshot; calibrate CV2 for smooth crawl and CV5 for ~80 scale mph top speed.",
 "photoCaption": "Model Power N #7544 — Santa Fe EMD F40PH #5941 (Warbonnet)",
 "decoderNote": "Digitrax DH126D 1.5 A wired mobile decoder (silent motor & FX3 lighting; Manufacturer ID 129).",
@@ -1495,7 +1495,7 @@ addTrain(65, {
 "refs": [["Wikipedia — ALCO RS-11 specifications & production history","wikipedia.org"],["The Diesel Shop — ALCO RS-11 technical data","thedieselshop.us"],["American-Rails — Santa Fe diesel roster (#8731 U36C reference)","american-rails.com"]],
 "decoderRefs": [["Digitrax DH126D 1.5 A Wired Mobile Decoder Manual","digitrax.com"]],
 "owned": [["Scale / Maker","N (1:160) · MRC (Mehano, Yugoslavia)"],["Model","ALCO RS-11 (#8731 · Commercial ATSF Blue & Yellow Decoration)"],["Decoder","Digitrax DH126D (1.5 A Silent Motor & FX3 Lighting Decoder)"],["DCC Address","8731 (Long Address · CV17=226, CV18=27, CV29=34/38)"]],
-"speeds": [["Design maximum","65–80 mph depending on gearing (70 mph at 74:18 freight gearing)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","55 scale mph road freight / 15 scale mph yard."],["Mainline cruise","30–45 scale mph road freight / 5–15 scale mph local switching."],["Yard / coupling speed","5–10 scale mph yard/turnouts; 2–4 scale mph coupling."],["Measured model speed","No STT speed anchors recorded in December 1, 2026 snapshot; time over a measured section."]],
+"speeds": [["Design maximum","65–80 mph depending on gearing (70 mph at 74:18 freight gearing)."],["Railroad-authorized max","Employee timetable & signal limits govern; class gear rating is not track authority."],["Recommended model top","55 scale mph road freight / 15 scale mph yard."],["Mainline cruise","30–45 scale mph road freight / 5–15 scale mph local switching."],["Yard / coupling speed","5–10 scale mph yard/turnouts; 2–4 scale mph coupling."],["Measured model speed","Time over a measured track section."]],
 "service": [["Layout road-switcher role","Santa Fe branch-line wayfreight, grain elevator turn, and local industrial switching"],["Prototype context","ALCO RS-11s served N&W, PRR, SP, NH, and NP; real ATSF #8731 was a GE U36C"],["Layout role","General-purpose four-axle freight road-switcher"]],
 "eraRuns": [
 { "role": "1960s–1970s · Santa Fe Branch-Line & Local Wayfreight Stand-In", "identity": "Four-axle road-switcher #8731 working rural grain elevators, agricultural spurs, and branch-line interchange turns.", "cars": "ATSF 40ft & 50ft boxcars, covered grain hoppers, open-top gondolas, tank cars & Santa Fe steel waycar.", "prototype": "1,800 hp B-B road-switchers excelled at lugging heavy local cuts at 25–45 mph with high starting tractive effort.", "model": "Run #8731 on local wayfreight turns at 30–45 scale mph and switch industry spurs at 5–15 mph.", "evidence": ["wikipedia.org"] },
@@ -1505,7 +1505,7 @@ addTrain(65, {
 ["Mehano drive low-speed tuning","Older Mehano three-pole drives benefit from clean wheel treads, light lubrication, and a tuned CV2 start voltage for smooth crawl."],
 ["Yard & local switching discipline","Keep yard and turnout moves at 5–15 scale mph, couple at 2–4 mph, and pause completely before reversing."],
 ["Silent decoder operation","Digitrax DH126D provides silent motor and FX3 lighting control (no sound); verify directional lamp wiring."],
-["Speed calibration on bench","No STT speed anchors recorded in Dec 1, 2026 snapshot; time over a measured section and set CV2/CV6/CV5."]
+["Speed calibration on bench","Use a measured track section to set CV2/CV6/CV5."]
 ],
 "equipment": [
 ["Prime mover","ALCO 12-251B turbocharged V12 (1,800 hp class reference; model is silent DCC without sound)."],
@@ -1524,7 +1524,7 @@ addTrain(65, {
 ],
 "design": "70 mph (74:18 RS-11)", "top": "55 mph freight / 15 yard", "cruise": "30–45 mph road / 5–15 yard",
 "anchors": [],
-"anchorNote": "No STT anchors recorded in December 1, 2026 snapshot. Time over a measured track section to calibrate CV2/CV6/CV5.",
+"anchorNote": "Time over a measured track section to calibrate CV2/CV6/CV5.",
 "calibrationNote": "Unmeasured in Dec 1, 2026 STT snapshot; tune CV2 for smooth Mehano motor start and CV5 for ~55 scale mph freight top.",
 "photoCaption": "MRC / Mehano N — Santa Fe ALCO RS-11 #8731 (Blue & Yellow)",
 "decoderNote": "Digitrax DH126D 1.5 A wired mobile decoder (silent motor & FX3 lighting; Manufacturer ID 129).",

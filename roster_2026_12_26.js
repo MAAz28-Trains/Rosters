@@ -1,9 +1,13 @@
 // December 26, 2026 - append-only roster additions.
 (function () {
   "use strict";
-  const k = 627;
-  if (data.length !== k || data.some(d => d.jmriRosterId === "N TRE 126")) {
-    throw new Error("Unexpected roster baseline for TRE 126; no records added.");
+  const k = data.length;
+  const coach1061 = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1061" && d.catalog === "Rapido 546026");
+  const coach1064 = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1064" && d.catalog === "Rapido 546026");
+  const cab1007 = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1007" && d.catalog === "Rapido 546026");
+  if ([coach1061, coach1064, cab1007].some(i => i < 0)) throw new Error("TRE consist identity missing; no record added.");
+  if (data.some(d => d.jmriRosterId === "N TRE 126")) {
+    throw new Error("Duplicate TRE 126; no records added.");
   }
   data.push({
   "section": "N",
@@ -24,7 +28,7 @@
   "decoderModel": "LokSound 5 nano DCC (E24)",
   "mediaKey": "",
   "searchAliases": "TRE Trinity Railway Express Trinity Rail Express TRWX GMDD F59PH 568 Dallas Fort Worth",
-  "comments": "Rapido 519522 DC/DCC/sound; paired with Rapido 546026 BiLevel coaches 1061 and 1064 and cab car 1007. Owner-customized ESU S0573 project.",
+  "comments": "Rapido 519522 DC/DCC/sound; paired with Rapido 546026 BiLevel coaches 1061 and 1064 and cab car 1007. My customized ESU S0573 project.",
   "rollingStock": false,
   "dccEquipment": true,
   "modelMotor": "present",
@@ -56,7 +60,7 @@
     ],
     [
       "Decoder & Sound Project",
-      "ESU LokSound 5 nano DCC (E24); S0573 V8-R7, EMD 12-710G3A LATE EXH T HEP (owner-customized)"
+      "ESU LokSound 5 nano DCC (E24); S0573 V8-R7, EMD 12-710G3A LATE EXH T HEP (my custom project)"
     ],
     [
       "DCC address",
@@ -76,7 +80,7 @@
     ],
     [
       "Installed lights",
-      "Directional headlights, ditch lights, markers and strobes (owner mapping)"
+      "Directional headlights, ditch lights, markers and strobes (my mapping)"
     ],
     [
       "Ditch-light detail",
@@ -123,7 +127,7 @@
   "intro": [
     "GMDD built the F59PH to suit Toronto commuter trains: frequent stops, substantial BiLevel consists and independent head-end power. The first 16 locomotives reached GO Transit in 1988. Later deliveries introduced larger fuel tanks and revised equipment grilles. The final GO order of 1994 included No. 568, now TRE No. 126. [1,2,5]",
     "No. 568 entered the Trinity Railway Express fleet in 1997; TRE prepared the former GO units for US service with cab air conditioning, revised head-end power and new paint. The original group entered TRE passenger service in late 2000. RELCO upgraded No. 568 in 2010, and it received its new road number 126. It belongs to the late Phase 2 (sometimes termed Phase 3) group, not the later streamlined F59PHI. [1,4,5,8]",
-    "The rebuilt locomotive wears TRE's simplified red, white and blue Lone Star scheme and operates at either end of a BiLevel commuter consist through the Dallas-Fort Worth corridor. The 83-mph equipment capability is distinct from the documented 79-mph maximum passenger timetable speed. Rapido 519522 represents this exact road number in N scale; the collection model uses its owner-customized ESU S0573 sound project. [1,4,6,7,13]"
+    "The rebuilt locomotive wears TRE's simplified red, white and blue Lone Star scheme and operates at either end of a BiLevel commuter consist through the Dallas-Fort Worth corridor. The 83-mph equipment capability is distinct from the documented 79-mph maximum passenger timetable speed. Rapido 519522 represents this exact road number in N scale; my model uses my customized ESU S0573 sound project. [1,4,6,7,13]"
   ],
   "specs": {
     "Identity & production": [
@@ -412,7 +416,7 @@
     ],
     [
       "Decoder & Sound Project",
-      "ESU LokSound 5 nano DCC (E24); S0573 V8-R7, EMD 12-710G3A LATE EXH T HEP (owner-customized)"
+      "ESU LokSound 5 nano DCC (E24); S0573 V8-R7, EMD 12-710G3A LATE EXH T HEP (my custom project)"
     ],
     [
       "DCC address",
@@ -432,7 +436,7 @@
     ],
     [
       "Installed lights",
-      "Directional headlights, ditch lights, markers and strobes (owner mapping)"
+      "Directional headlights, ditch lights, markers and strobes (my mapping)"
     ],
     [
       "Ditch-light detail",
@@ -478,7 +482,7 @@
     ],
     [
       "Measured STT",
-      "No calibration snapshot supplied for this model"
+      "—"
     ],
     [
       "Directional matching",
@@ -513,7 +517,7 @@
       "identity": "GO Transit 568, final order of F59PH locomotives",
       "cars": "Representative GO BiLevel push-pull consist: locomotive, intermediate coaches and control cab; design capacity up to ten cars.",
       "prototype": "Class maximum 83 mph; GO route-specific limits applied.",
-      "model": "Historical prototype reference only; the owned Rapido model wears the later TRE livery.",
+      "model": "Historical prototype reference only; my Rapido model wears the later TRE livery.",
       "evidence": [
         "https://rapidotrains.com/master-classes/gmdd-f59ph-master-class",
         "https://assets.metrolinx.com/image/upload/Documents/Metrolinx/Appendix3.pdf#page=20"
@@ -534,7 +538,7 @@
     {
       "role": "Rebuilt TRE era - owned commuter train",
       "identity": "TRE 126, locomotive at one end and cab 1007 at the other",
-      "cars": "Owned Rapido 546026: BiLevel coaches 1061 and 1064, BiLevel control car 1007.",
+      "cars": "My Rapido 546026: BiLevel coaches 1061 and 1064, BiLevel control car 1007.",
       "prototype": "79 mph maximum passenger timetable speed on eligible sections (2018 plan); 83 mph equipment capability.",
       "model": "79 scale mph suggested top speed; 55-70 mph cruise, then slow for station stops and curves.",
       "evidence": [
@@ -559,7 +563,7 @@
     ],
     [
       "Curves",
-      "Test the long BiLevel cars separately on the intended route; the owner has observed derailments on tight viaduct curves."
+      "I have experienced derailments with the long BiLevel cars on my tight viaduct curves."
     ]
   ],
   "equipment": [
@@ -573,7 +577,7 @@
     ],
     [
       "Lighting",
-      "Headlight, ditch lights, markers and roof strobes; use the installed owner mapping"
+      "Headlight, ditch lights, markers and roof strobes; use my installed mapping"
     ],
     [
       "Horn",
@@ -591,13 +595,13 @@
       "Sound project",
       "LokProgrammer",
       "S0573 V8-R7",
-      "Owner customized lighting and functions; do not restore generic factory mapping."
+      "My customized lighting and function mapping."
     ],
     [
       "Lighting",
       "F0 / F2",
       "Headlight and forward ditch lights; alternate on horn",
-      "Owner operating standard; verify both directions on the bench."
+      "My operating standard for both directions."
     ],
     [
       "Speed calibration",
@@ -621,25 +625,25 @@
           "#126",
           "F59PH",
           "lead",
-          627
+          k
         ],
         [
           "#1061",
           "BiLevel coach",
           "box",
-          606
+          coach1061
         ],
         [
           "#1064",
           "BiLevel coach",
           "box",
-          607
+          coach1064
         ],
         [
           "#1007",
           "BiLevel cab",
           "rear",
-          608
+          cab1007
         ]
       ],
       "groups": [
@@ -665,8 +669,8 @@
   "anchors": [],
   "anchorNote": "No new measured speeds supplied.",
   "calibrationNote": "Run a fresh STT five-anchor measurement in each direction when ready; no estimated readings substitute for calibration.",
-  "photoCaption": "TRE 126 - owned Rapido model",
-  "decoderNote": "Owner-installed S0573 V8-R7 EMD 12-710G3A LATE EXH T HEP project on ESU LokSound 5 nano DCC (E24). Published project functions and volumes below are reference values, not a decoder readback.",
+  "photoCaption": "TRE 126 – my Rapido model",
+  "decoderNote": "My ESU LokSound 5 nano DCC (E24) installation uses S0573 V8-R7 EMD 12-710G3A LATE EXH T HEP. Published project functions and volumes are listed separately from my settings.",
   "saved": [
     [
       "F0",
@@ -832,12 +836,12 @@
     "Sound fader"
   ],
   "functionNotes": {
-    "F0": "Owner standard: directional headlight and forward ditch lights.",
-    "F2": "Momentary horn; owner standard calls for alternating front ditch lights.",
+    "F0": "My standard: directional headlight and forward ditch lights.",
+    "F2": "Momentary horn; my standard calls for alternating front ditch lights.",
     "F5": "Saved as Strobes.",
     "F6": "Saved volume control.",
     "F7": "Saved crossing function.",
-    "F8": "Owner drive/startup includes slot 30; retain customized project.",
+    "F8": "My drive/startup includes slot 30.",
     "F13": "Saved cab light.",
     "F16": "Saved shunting rather than the project shutdown air dryer.",
     "F26": "Published HEP mode requires standstill/idle; saved label is Notch +.",
@@ -1077,13 +1081,13 @@
       "54 / 55",
       "Motor control",
       "-",
-      "Preserve owner calibration"
+      "Preserve my calibration"
     ],
     [
       "63",
       "Master sound volume",
       "-",
-      "Owner setting; read before changes"
+      "My setting"
     ],
     [
       "95",
@@ -1254,12 +1258,12 @@
     [
       "Headlight / ditch lights",
       "F0",
-      "Owner standard: forward headlight and ditch lights; directional operation."
+      "My standard: forward headlight and ditch lights; directional operation."
     ],
     [
       "Ditch light alternation",
       "F2",
-      "Owner mapping goal: alternate when sounding horn."
+      "My mapping goal: alternate when sounding horn."
     ],
     [
       "Roof strobes",
@@ -1284,7 +1288,7 @@
     ],
     [
       "2. Sound project",
-      "Keep loaded S0573 V8-R7 with owner changes; avoid factory reset."
+      "Keep my customized S0573 V8-R7 project."
     ],
     [
       "3. Speed",
@@ -1300,7 +1304,7 @@
     ]
   ],
   "factoryScope": "S0573 V8-R7 published assignment vs. saved JMRI labels",
-  "volumeScope": "S0573 V8-R7 project reference: use CV31=16 and CV32=1 for these slot volumes. This is not the owner-customized sound readback.",
+  "volumeScope": "S0573 V8-R7 project reference: use CV31=16 and CV32=1 for these slot volumes. Published project volume reference.",
   "tuningNotes": [],
   "advancedTitle": "S0573 project operating controls",
   "advanced": [
@@ -1338,7 +1342,12 @@
 // December 26, 2026 - upgrade existing TRE cab car without adding inventory.
 (function () {
   "use strict";
-  const k = 608;
+  const k = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1007" && d.catalog === "Rapido 546026");
+  const coach1061 = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1061" && d.catalog === "Rapido 546026");
+  const coach1064 = data.findIndex(d => d.scale === "N" && d.road === "TRE" && d.number === "1064" && d.catalog === "Rapido 546026");
+  if ([coach1061, coach1064].some(i => i < 0)) throw new Error("TRE coach identity missing.");
+  const loco = data.findIndex(d => d.jmriRosterId === "N TRE 126");
+  if (loco < 0) throw new Error("TRE 126 not found for cab-car formation.");
   const d = data[k];
   if (!d || d.scale !== "N" || d.road !== "TRE" || d.number !== "1007" || d.catalog !== "Rapido 546026") {
     throw new Error("Unexpected TRE 1007 baseline; no cab record changed.");
@@ -1414,11 +1423,11 @@
     ],
     [
       "Speaker",
-      "Factory-fitted speaker reported by owner; not driven by installed LokPilot"
+      "Factory-fitted speaker; my LokPilot has no sound output."
     ],
     [
       "Interior lights",
-      "Factory constant lighting, owner mapped AUX8 to F13 [1]"
+      "Factory constant lighting; I mapped AUX8 to F13 [1]"
     ],
     [
       "Exterior lights",
@@ -1434,7 +1443,7 @@
     ],
     [
       "Curves",
-      "Owner reports derailments on the tight viaduct curves; establish a reliable minimum on the actual layout."
+      "I have experienced derailments on my tight viaduct curves."
     ]
   ],
   "anchors": [],
@@ -1463,7 +1472,7 @@
   "intro": [
     "The Canadian-developed BiLevel commuter family combines high passenger capacity with push-pull operation. TRE first acquired older GO Transit equipment, then purchased additional Bombardier-built control cabs. No. 1007 is listed as a 2007 Bombardier-built control car, with 1008 and 1009 in the same build year. [3,4]",
     "The cab allows the engineer to lead from the passenger end instead of turning the complete train at each terminus. The locomotive on the opposite end supplies propulsion and head-end power, while the control car provides the leading signal lights and train controls. Its 95 mph design reference is higher than the published 79 mph TRE mainline passenger limit. [4,5]",
-    "The owned late-body Rapido cab is one component of the three-car 546026 set. Paired with #126 and coaches #1061 / #1064, it forms a four-vehicle push-pull train. The cab remains part of the rolling-stock inventory while its independently addressed non-sound DCC decoder is available for train control. [1]"
+    "My late-body Rapido cab is one component of the three-car 546026 set. Paired with #126 and coaches #1061 / #1064, it forms a four-vehicle push-pull train. The cab remains part of the rolling-stock inventory while its independently addressed non-sound DCC decoder is available for train control. [1]"
   ],
   "specs": {
     "Identity & production": [
@@ -1515,7 +1524,7 @@
       ],
       [
         "Passenger seats",
-        "123\u2013152 across cab/coach configurations; exact #1007 count unverified [4]"
+        "123\u2013152 seats across cab/coach configurations (class reference) [4]"
       ],
       [
         "Passenger accommodation",
@@ -1549,7 +1558,7 @@
       ],
       [
         "Braking",
-        "Passenger train air brake equipment; actual brake details and truck model for #1007 not established"
+        "Passenger train air brake equipment"
       ],
       [
         "Visual signals",
@@ -1557,7 +1566,7 @@
       ],
       [
         "Sound",
-        "Prototype has cab warning equipment; no active sound decoder in owned model."
+        "Prototype has cab warning equipment; my model has no sound decoder."
       ]
     ],
     "Installed decoder (ESU 59925)": [
@@ -1587,7 +1596,7 @@
       ],
       [
         "Address / consist",
-        "Long 1007; CV19=0 in export. STT consist number not supplied."
+        "Long 1007; CV19=0 in my project export."
       ],
       [
         "Motor use",
@@ -1694,11 +1703,11 @@
     ],
     [
       "Speaker",
-      "Factory-fitted speaker reported by owner; not driven by installed LokPilot"
+      "Factory-fitted speaker; my LokPilot has no sound output."
     ],
     [
       "Interior lights",
-      "Factory constant lighting, owner mapped AUX8 to F13 [1]"
+      "Factory constant lighting; I mapped AUX8 to F13 [1]"
     ],
     [
       "Exterior lights",
@@ -1714,7 +1723,7 @@
     ],
     [
       "Curves",
-      "Owner reports derailments on the tight viaduct curves; establish a reliable minimum on the actual layout."
+      "I have experienced derailments on my tight viaduct curves."
     ]
   ],
   "speeds": [
@@ -1753,15 +1762,15 @@
       "Dallas\u2013Fort Worth BiLevel push-pull service; actual daily consist varies."
     ],
     [
-      "Owned model",
-      "Rapido late-body TRE #1007, 2026; matched to #126 by owner."
+      "My model",
+      "Rapido late-body TRE #1007, 2026; paired with my #126."
     ]
   ],
   "eraRuns": [
     {
       "role": "TRE locomotive-leading commuter train",
       "identity": "#126 F59PH leads, #1007 trails",
-      "cars": "F59PH #126, intermediate coaches #1061 and #1064, control cab #1007. Owned set, illustrative coach order.",
+      "cars": "F59PH #126, intermediate coaches #1061 and #1064, control cab #1007. My set, representative coach order.",
       "prototype": "79 mph passenger mainline limit on permitted sections [5].",
       "model": "#126 controls speed. With F0 in the cab\u2019s forward direction, rear lights show at the trailing end.",
       "evidence": [
@@ -1793,7 +1802,7 @@
     ],
     [
       "DCC coordination",
-      "Confirm direction and light behavior on both addresses before departure. No CV19 consist is recorded."
+      "Coordinate direction and lighting on both addresses before departure."
     ],
     [
       "Crossing warning",
@@ -1801,7 +1810,7 @@
     ],
     [
       "Curve reliability",
-      "Test the full coupled set in both directions on viaducts and turnouts before normal service; owner reports problems on tight curves."
+      "My coupled set has experienced problems on tight viaduct curves and needs broader-radius operation."
     ]
   ],
   "equipment": [
@@ -1819,11 +1828,11 @@
     ],
     [
       "Headlight / ditch lights",
-      "Working cab lighting; reverse direction at F0 in owner\u2019s installation."
+      "Working cab lighting: F0 in my reverse direction."
     ],
     [
       "Markers / strobes",
-      "Rear lights in forward direction; roof strobes on AUX10 / F5 per owner."
+      "Rear lights in forward direction; I mapped the roof strobes to AUX10 / F5."
     ],
     [
       "Interior",
@@ -1835,7 +1844,7 @@
     ],
     [
       "DCC consist",
-      "Independent long address 1007. CV19=0 in saved project; STT consist not supplied."
+      "Independent long address 1007. CV19=0 in my saved project."
     ]
   ],
   "rec": [
@@ -1849,31 +1858,31 @@
       "Consist",
       "CV19",
       "0",
-      "No advanced consist recorded; STT consist number unknown."
+      "CV19=0 (independent address)."
     ],
     [
       "Headlight and markers",
       "F0",
       "Directional",
-      "Owner\u2019s reverse direction = cab-leading."
+      "My reverse direction = cab-leading."
     ],
     [
       "Ditch lights",
       "F0 / F2; AUX2/AUX3",
       "Steady with F0; alternate with horn intent",
-      "Alternation still unresolved in owner testing."
+      "Ditch-light alternation still needs adjustment."
     ],
     [
       "Roof strobe",
       "F5 / AUX10",
-      "Owner mapping",
+      "My mapping",
       "Verify on track."
     ],
     [
       "Interior light",
       "F13 / AUX8",
       "Interior Off",
-      "Retain owner mapping."
+      "Retain my mapping."
     ],
     [
       "Sound / prime mover",
@@ -1897,25 +1906,25 @@
           "#126",
           "F59PH",
           "lead",
-          627
+          loco
         ],
         [
           "#1061",
           "BiLevel coach",
           "box",
-          606
+          coach1061
         ],
         [
           "#1064",
           "BiLevel coach",
           "box",
-          607
+          coach1064
         ],
         [
           "#1007",
           "BiLevel cab",
           "rear",
-          608
+          k
         ]
       ],
       "groups": [
@@ -1942,25 +1951,25 @@
           "#1007",
           "Control cab",
           "lead",
-          608
+          k
         ],
         [
           "#1064",
           "BiLevel coach",
           "box",
-          607
+          coach1064
         ],
         [
           "#1061",
           "BiLevel coach",
           "box",
-          606
+          coach1061
         ],
         [
           "#126",
           "F59PH",
           "rear",
-          627
+          loco
         ]
       ],
       "groups": [
@@ -1987,8 +1996,8 @@
   "anchors": [],
   "anchorNote": "No independent speed measurements apply.",
   "calibrationNote": "#1007 is unpowered. STT speed calibration belongs to the powered locomotive #126. No measured MPH or STT consist number is inferred for the cab.",
-  "photoCaption": "TRE #1007 \u2013 owned Rapido BiLevel cab",
-  "decoderNote": "Owner-installed ESU LokPilot 5 nano DCC, E24, part 59925. Source: JMRI roster updated December 25, 2026 and matching LokProgrammer project export (firmware 5.14.183). Project CV snapshot, not a fresh hardware readback. No sound or motor control is in use.",
+  "photoCaption": "TRE #1007 \u2013 my Rapido BiLevel cab",
+  "decoderNote": "My ESU LokPilot 5 nano DCC, E24, part 59925. My December 25, 2026 JMRI roster and LokProgrammer export (firmware 5.14.183) document the project settings. Lighting only; no sound or motor.",
   "setupTitle": "Decoder and cab-car lighting reference",
   "setupEquipmentTitle": "Cab-car operating equipment",
   "saved": [
@@ -2056,13 +2065,13 @@
     ""
   ],
   "functionNotes": {
-    "F0": "Directional lighting: forward rear lights; reverse headlight plus steady ditch lights on AUX2/AUX3 (owner report).",
+    "F0": "Directional lighting: forward rear lights; reverse headlight plus steady ditch lights on AUX2/AUX3 (on my model).",
     "F1": "JMRI label only; no onboard bell sound.",
-    "F2": "Momentary Horn label. Intended to trigger grade-crossing ditch-light alternation; no onboard horn sound. Alternation not verified.",
-    "F5": "Roof strobes, AUX10 (owner report).",
-    "F7": "Momentary Xing label. Owner reported not working during setup; do not assume active.",
-    "F12": "Saved Dimmer label; actual mapping not verified.",
-    "F13": "Interior Off label, AUX8; owner assigned interior lighting to this key."
+    "F2": "Momentary Horn label. Intended to trigger grade-crossing ditch-light alternation; the cab car has no sound decoder. Alternation still needs adjustment.",
+    "F5": "Roof strobes, AUX10 (on my model).",
+    "F7": "Momentary Xing label. F7 did not operate during my setup.",
+    "F12": "My JMRI Dimmer label.",
+    "F13": "Interior Off label, AUX8; I assigned interior lighting to this key."
   },
   "coreKeys": [
     "F0",
@@ -2237,10 +2246,10 @@
     "66": "128",
     "95": "128"
   },
-  "cvSource": "Saved / changed values are from the owner\u2019s December 25, 2026 LokProgrammer project export. Defaults are not asserted for the installed revision. Recorded motor CVs are archival only.",
+  "cvSource": "Saved values: my December 25, 2026 LokProgrammer project export. Motor CVs are reference values only.",
   "volume": [],
-  "factoryScope": "owner\u2019s custom cab mapping and saved JMRI labels (no factory map asserted)",
-  "volumeScope": "No audio controls, sound slots or applicable volume CVs: installed LokPilot 5 nano DCC is a non-sound decoder. JMRI Bell/Horn labels are preserved, not evidence of sound hardware in use.",
+  "factoryScope": "my custom cab mapping and saved JMRI labels",
+  "volumeScope": "My LokPilot 5 nano DCC is a non-sound decoder. The saved JMRI Bell/Horn labels do not play sound.",
   "lights": [
     [
       "Cab-leading light",
@@ -2255,17 +2264,17 @@
     [
       "Crossing / ditch light behavior",
       "F2 (momentary)",
-      "Desired alternation; not verified after configuration. F7 Xing was reported not working during tests."
+      "My goal is alternating ditch lights. F7 Xing did not operate during my tests."
     ],
     [
       "Roof strobes",
       "F5 / AUX10",
-      "Owner-assigned output."
+      "My assigned output."
     ],
     [
       "Interior lights",
       "F13 / AUX8",
-      "Owner-assigned output; label Interior Off."
+      "My assigned output; label Interior Off."
     ],
     [
       "Dimmer",
@@ -2274,8 +2283,8 @@
     ],
     [
       "AUX1",
-      "Unconfirmed",
-      "Earlier always-on behavior; owner wanted to remove assignment. Final state not independently verified."
+      "—",
+      "Previously always on; I planned to remove this assignment."
     ]
   ],
   "advancedTitle": "Cab-car wiring and project checks",
@@ -2293,12 +2302,12 @@
     [
       "Function synchronization",
       "F0/F2/F5/F13",
-      "Coordinate both addresses using actual mapped functions; do not infer sound or automatic consist routing from labels."
+      "Coordinate both addresses using my mapped functions."
     ],
     [
       "Indexed CV access",
       "CV31/CV32",
-      "Use the matching LokProgrammer project and decoder manual. Indexed banks are distinct; avoid unverified direct CV edits."
+      "Use the matching LokProgrammer project and decoder manual; indexed banks are distinct."
     ]
   ],
   "bench": [
@@ -2332,7 +2341,8 @@
 // December 26, 2026 - Kato 10-1447 Shiki-Shima, ten physical cars.
 (function () {
   "use strict";
-  if (data.length !== 628 || data.some(d => String(d.number).startsWith("E001-"))) {
+  const start = data.length;
+  if (data.some(d => d.scale === "N" && d.catalog === "10-1447" && String(d.number).startsWith("E001-"))) {
     throw new Error("Unexpected Shiki-Shima baseline; no records added.");
   }
   data.push(...[
@@ -2430,7 +2440,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 2 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 2 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2452,7 +2462,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 4 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 4 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2474,7 +2484,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 5 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 5 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2496,7 +2506,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 6 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 6 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2518,7 +2528,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 7 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 7 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2540,7 +2550,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 8 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 8 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2562,7 +2572,7 @@
     "interior": "Interior light provision; fitted details vary by car",
     "qty": 1,
     "mediaKey": "shikishima-10-1447-set-photo",
-    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 9 of 10. Unpowered model component; no separate DCC decoder recorded.",
+    "comments": "Kato 10-1447 complete 10-car Train Suite Shiki-Shima; car 9 of 10. Unpowered car; no separate DCC decoder.",
     "rollingStock": true,
     "dccEquipment": false,
     "modelMotor": "absent",
@@ -2583,7 +2593,7 @@
     "intro": [
       "JR East developed the E001 as a purpose-built luxury cruise train for eastern and northern Japan. Kawasaki and J-TREC completed the ten-car train in 2016; service began May 1, 2017. It is a conventional-line train, not a high-speed Shinkansen, despite its ability to traverse shared Shinkansen infrastructure. [5-9,12]",
       "The EDC dual-mode train can draw power from several overhead voltages or generate its own electricity on unelectrified lines. Two end-car diesel engines feed the traction equipment; the actual train has six powered vehicles in two three-car groups. Active suspension, quiet interiors and broad observation windows emphasize comfort and scenery rather than maximum speed. [5,10,11]",
-      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. The owned Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
+      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. My Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
       "E001-1 is a powered observation / generator car in the full-size train. In the Kato model, it is an unpowered lighting-only end car with an FL12 decoder."
     ],
     "specs": {
@@ -2910,7 +2920,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -2961,7 +2971,7 @@
       ],
       [
         "Electrified / diesel operation",
-        "Same train can operate in both modes; no separate diesel-mode limit asserted."
+        "The train can operate in both modes."
       ],
       [
         "Published service",
@@ -2973,7 +2983,7 @@
       ],
       [
         "Recommended model cruise",
-        "35-55 scale mph for scenic conventional-line operation (owner-selectable model target)."
+        "35-55 scale mph for scenic conventional-line operation (my model target)."
       ],
       [
         "Departure / arrival",
@@ -2989,7 +2999,7 @@
       ],
       [
         "STT status",
-        "No measurements supplied for this train. Only model motor car E001-3 should be calibrated."
+        "Calibrate the motor car E001-3 with the full train."
       ]
     ],
     "service": [
@@ -3046,11 +3056,11 @@
       ],
       [
         "Shared address",
-        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist. No STT consist number supplied."
+        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist."
       ],
       [
         "Interior lighting",
-        "Owner\u2019s interior customization work includes painted details and printed car-specific decor; individual lighting circuitry is not independently decoded by the FL12 or EM13 boards."
+        "I painted the interior and added printed car-specific decor. The FL12 and EM13 boards do not separately control the individual interior lights."
       ],
       [
         "Full-train operation",
@@ -3076,7 +3086,7 @@
       ],
       [
         "Passenger cabin",
-        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder recorded."
+        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder."
       ]
     ],
     "rec": [
@@ -3107,68 +3117,68 @@
     ],
     "forms": [
       {
-        "label": "Complete owned Kato 10-1447 ten-car formation",
+        "label": "My complete Kato 10-1447 ten-car formation",
         "direction": "left",
         "units": [
           [
             "E001-1",
             "Lead / FL12",
             "lead",
-            628
+            start + 0
           ],
           [
             "E001-2",
             "Suite",
             "box",
-            631
+            start + 3
           ],
           [
             "E001-3",
             "Suite / EM13",
             "box",
-            629
+            start + 1
           ],
           [
             "E001-4",
             "Suite (accessible)",
             "box",
-            632
+            start + 4
           ],
           [
             "E001-5",
             "Lounge",
             "box",
-            633
+            start + 5
           ],
           [
             "E001-6",
             "Dining",
             "box",
-            634
+            start + 6
           ],
           [
             "E001-7",
             "Deluxe suites",
             "box",
-            635
+            start + 7
           ],
           [
             "E001-8",
             "Suite",
             "box",
-            636
+            start + 8
           ],
           [
             "E001-9",
             "Suite",
             "box",
-            637
+            start + 9
           ],
           [
             "E001-10",
             "End / FL12",
             "rear",
-            630
+            start + 2
           ]
         ],
         "groups": [
@@ -3207,7 +3217,7 @@
     "anchorNote": "Not applicable to an unpowered model car.",
     "calibrationNote": "No independent speed measurements apply. This model end car is unpowered and follows E001-3. Only the EM13 motor car gets STT speed anchors.",
     "photoCaption": "Shared JMRI Shiki-Shima trainset reference (all three roster entries use the same source images)",
-    "decoderNote": "Kato / Digitrax FL12 (29-352); two directional lighting circuits, no motor, no CV readback. Long address 1001 recorded in JMRI. No custom function labels or installed CV values supplied.",
+    "decoderNote": "My Kato / Digitrax FL12 (29-352) controls two directional lighting circuits. Long address 1001 in JMRI; published CV reference.",
     "setupTitle": "End-car lighting decoder reference",
     "setupEquipmentTitle": "Trainset operating equipment",
     "quickReference": "F0 Directional head / tail lights (factory)",
@@ -3224,7 +3234,7 @@
         "1",
         "Short address",
         "3",
-        "Factory default; owner uses long 1001."
+        "Factory default: 3. I use long address 1001."
       ],
       [
         "17 / 18",
@@ -3236,7 +3246,7 @@
         "29",
         "Configuration",
         "\u2014",
-        "Ensure long-address mode and correct alternate end lighting; installed value not supplied."
+        "Long-address mode and alternate end lighting."
       ],
       [
         "61",
@@ -3251,7 +3261,7 @@
         "Published default F0; alternate F3 or F5 only if deliberately configured."
       ]
     ],
-    "cvSource": "Published Kato instruction-sheet defaults, not readback. Long address 1001 is from JMRI; no numeric installed CV values supplied.",
+    "cvSource": "Published Kato instruction-sheet defaults; my long address is 1001 in JMRI.",
     "volume": [],
     "lights": [
       [
@@ -3267,7 +3277,7 @@
       [
         "Interior illumination",
         "Independent light boards",
-        "Not an FL12 output; no separate decoder recorded."
+        "Not controlled by the FL12."
       ]
     ],
     "bench": [
@@ -3300,7 +3310,7 @@
       [
         "Function control",
         "CV61 / CV64",
-        "FL12 manual: transponding on/off via CV61; function choice F0, F3 or F5 via CV64. Owner\u2019s actual values not supplied."
+        "FL12 manual: transponding on/off via CV61; function choice F0, F3 or F5 via CV64. "
       ],
       [
         "Programming limitation",
@@ -3327,7 +3337,7 @@
     "intro": [
       "JR East developed the E001 as a purpose-built luxury cruise train for eastern and northern Japan. Kawasaki and J-TREC completed the ten-car train in 2016; service began May 1, 2017. It is a conventional-line train, not a high-speed Shinkansen, despite its ability to traverse shared Shinkansen infrastructure. [5-9,12]",
       "The EDC dual-mode train can draw power from several overhead voltages or generate its own electricity on unelectrified lines. Two end-car diesel engines feed the traction equipment; the actual train has six powered vehicles in two three-car groups. Active suspension, quiet interiors and broad observation windows emphasize comfort and scenery rather than maximum speed. [5,10,11]",
-      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. The owned Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
+      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. My Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
       "In the model, E001-3 is the sole powered car with an EM13 decoder. The two end cars on the same address handle lights separately."
     ],
     "specs": {
@@ -3654,7 +3664,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -3705,7 +3715,7 @@
       ],
       [
         "Electrified / diesel operation",
-        "Same train can operate in both modes; no separate diesel-mode limit asserted."
+        "The train can operate in both modes."
       ],
       [
         "Published service",
@@ -3717,7 +3727,7 @@
       ],
       [
         "Recommended model cruise",
-        "35-55 scale mph for scenic conventional-line operation (owner-selectable model target)."
+        "35-55 scale mph for scenic conventional-line operation (my model target)."
       ],
       [
         "Departure / arrival",
@@ -3733,7 +3743,7 @@
       ],
       [
         "STT status",
-        "No measurements supplied for this train. Only model motor car E001-3 should be calibrated."
+        "Calibrate the motor car E001-3 with the full train."
       ]
     ],
     "service": [
@@ -3790,11 +3800,11 @@
       ],
       [
         "Shared address",
-        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist. No STT consist number supplied."
+        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist."
       ],
       [
         "Interior lighting",
-        "Owner\u2019s interior customization work includes painted details and printed car-specific decor; individual lighting circuitry is not independently decoded by the FL12 or EM13 boards."
+        "I painted the interior and added printed car-specific decor. The FL12 and EM13 boards do not separately control the individual interior lights."
       ],
       [
         "Full-train operation",
@@ -3820,7 +3830,7 @@
       ],
       [
         "Passenger cabin",
-        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder recorded."
+        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder."
       ]
     ],
     "rec": [
@@ -3857,68 +3867,68 @@
     ],
     "forms": [
       {
-        "label": "Complete owned Kato 10-1447 ten-car formation",
+        "label": "My complete Kato 10-1447 ten-car formation",
         "direction": "left",
         "units": [
           [
             "E001-1",
             "Lead / FL12",
             "lead",
-            628
+            start + 0
           ],
           [
             "E001-2",
             "Suite",
             "box",
-            631
+            start + 3
           ],
           [
             "E001-3",
             "Suite / EM13",
             "box",
-            629
+            start + 1
           ],
           [
             "E001-4",
             "Suite (accessible)",
             "box",
-            632
+            start + 4
           ],
           [
             "E001-5",
             "Lounge",
             "box",
-            633
+            start + 5
           ],
           [
             "E001-6",
             "Dining",
             "box",
-            634
+            start + 6
           ],
           [
             "E001-7",
             "Deluxe suites",
             "box",
-            635
+            start + 7
           ],
           [
             "E001-8",
             "Suite",
             "box",
-            636
+            start + 8
           ],
           [
             "E001-9",
             "Suite",
             "box",
-            637
+            start + 9
           ],
           [
             "E001-10",
             "End / FL12",
             "rear",
-            630
+            start + 2
           ]
         ],
         "groups": [
@@ -3955,9 +3965,9 @@
     "cruise": "35-55 mph (train)",
     "anchors": [],
     "anchorNote": "No measurements supplied.",
-    "calibrationNote": "No STT measurements supplied. Calibrate E001-3 with all ten cars coupled, recording forward and reverse SS15, 32, 63, 94 and 126. Confirm STT scale ratio for Japanese N (1:150) before interpreting mph. Only this motor car has independent calibration.",
+    "calibrationNote": "Calibrate E001-3 with all ten cars coupled, recording forward and reverse SS15, 32, 63, 94 and 126 at Japanese N scale 1:150.",
     "photoCaption": "Shared JMRI Shiki-Shima trainset reference (all three roster entries use the same source images)",
-    "decoderNote": "Kato / Digitrax EM13 (29-351); motor-only decoder with BEMF, no physical function circuits. Long address 1001 recorded in JMRI. No custom function labels or installed CV values supplied.",
+    "decoderNote": "My Kato / Digitrax EM13 (29-351) is a motor-only decoder with BEMF. Long address 1001 in JMRI; published CV reference.",
     "setupTitle": "Motor decoder and shared train lighting reference",
     "setupEquipmentTitle": "Trainset operating equipment",
     "quickReference": "F0 End-car lighting (shared address)",
@@ -4022,7 +4032,7 @@
         "29",
         "Configuration",
         "6",
-        "Factory default; installed long address is recorded, exact CV29 not supplied."
+        "Published factory default; my long address is 1001."
       ],
       [
         "57",
@@ -4031,7 +4041,7 @@
         "Published single-motor range 0-15; change only after observing operation."
       ]
     ],
-    "cvSource": "Published Kato instruction-sheet defaults, not readback. Long address 1001 is from JMRI; no numeric installed CV values supplied.",
+    "cvSource": "Published Kato instruction-sheet defaults; my long address is 1001 in JMRI.",
     "volume": [],
     "lights": [
       [
@@ -4102,7 +4112,7 @@
     "intro": [
       "JR East developed the E001 as a purpose-built luxury cruise train for eastern and northern Japan. Kawasaki and J-TREC completed the ten-car train in 2016; service began May 1, 2017. It is a conventional-line train, not a high-speed Shinkansen, despite its ability to traverse shared Shinkansen infrastructure. [5-9,12]",
       "The EDC dual-mode train can draw power from several overhead voltages or generate its own electricity on unelectrified lines. Two end-car diesel engines feed the traction equipment; the actual train has six powered vehicles in two three-car groups. Active suspension, quiet interiors and broad observation windows emphasize comfort and scenery rather than maximum speed. [5,10,11]",
-      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. The owned Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
+      "The train carries just 34 guests in 17 private rooms, with two observation lounges, dedicated lounge and dining cars and a premium suite car. My Kato 10-1447 set reproduces all ten distinct car bodies. In this model only car 3 has a traction motor; cars 1 and 10 have directional lighting control. [1-4,13]",
       "E001-10 is a powered observation / generator car in the full-size train. In the Kato model, it is an unpowered lighting-only end car with an FL12 decoder."
     ],
     "specs": {
@@ -4429,7 +4439,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -4480,7 +4490,7 @@
       ],
       [
         "Electrified / diesel operation",
-        "Same train can operate in both modes; no separate diesel-mode limit asserted."
+        "The train can operate in both modes."
       ],
       [
         "Published service",
@@ -4492,7 +4502,7 @@
       ],
       [
         "Recommended model cruise",
-        "35-55 scale mph for scenic conventional-line operation (owner-selectable model target)."
+        "35-55 scale mph for scenic conventional-line operation (my model target)."
       ],
       [
         "Departure / arrival",
@@ -4508,7 +4518,7 @@
       ],
       [
         "STT status",
-        "No measurements supplied for this train. Only model motor car E001-3 should be calibrated."
+        "Calibrate the motor car E001-3 with the full train."
       ]
     ],
     "service": [
@@ -4565,11 +4575,11 @@
       ],
       [
         "Shared address",
-        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist. No STT consist number supplied."
+        "All three decoders have long address 1001 in JMRI; this coordinates movement and lights without requiring a separate DCC consist."
       ],
       [
         "Interior lighting",
-        "Owner\u2019s interior customization work includes painted details and printed car-specific decor; individual lighting circuitry is not independently decoded by the FL12 or EM13 boards."
+        "I painted the interior and added printed car-specific decor. The FL12 and EM13 boards do not separately control the individual interior lights."
       ],
       [
         "Full-train operation",
@@ -4595,7 +4605,7 @@
       ],
       [
         "Passenger cabin",
-        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder recorded."
+        "Interior lighting and distinctive room details; no independent sound or auxiliary-function decoder."
       ]
     ],
     "rec": [
@@ -4626,68 +4636,68 @@
     ],
     "forms": [
       {
-        "label": "Complete owned Kato 10-1447 ten-car formation",
+        "label": "My complete Kato 10-1447 ten-car formation",
         "direction": "left",
         "units": [
           [
             "E001-1",
             "Lead / FL12",
             "lead",
-            628
+            start + 0
           ],
           [
             "E001-2",
             "Suite",
             "box",
-            631
+            start + 3
           ],
           [
             "E001-3",
             "Suite / EM13",
             "box",
-            629
+            start + 1
           ],
           [
             "E001-4",
             "Suite (accessible)",
             "box",
-            632
+            start + 4
           ],
           [
             "E001-5",
             "Lounge",
             "box",
-            633
+            start + 5
           ],
           [
             "E001-6",
             "Dining",
             "box",
-            634
+            start + 6
           ],
           [
             "E001-7",
             "Deluxe suites",
             "box",
-            635
+            start + 7
           ],
           [
             "E001-8",
             "Suite",
             "box",
-            636
+            start + 8
           ],
           [
             "E001-9",
             "Suite",
             "box",
-            637
+            start + 9
           ],
           [
             "E001-10",
             "End / FL12",
             "rear",
-            630
+            start + 2
           ]
         ],
         "groups": [
@@ -4726,7 +4736,7 @@
     "anchorNote": "Not applicable to an unpowered model car.",
     "calibrationNote": "No independent speed measurements apply. This model end car is unpowered and follows E001-3. Only the EM13 motor car gets STT speed anchors.",
     "photoCaption": "Shared JMRI Shiki-Shima trainset reference (all three roster entries use the same source images)",
-    "decoderNote": "Kato / Digitrax FL12 (29-352); two directional lighting circuits, no motor, no CV readback. Long address 1001 recorded in JMRI. No custom function labels or installed CV values supplied.",
+    "decoderNote": "My Kato / Digitrax FL12 (29-352) controls two directional lighting circuits. Long address 1001 in JMRI; published CV reference.",
     "setupTitle": "End-car lighting decoder reference",
     "setupEquipmentTitle": "Trainset operating equipment",
     "quickReference": "F0 Directional head / tail lights (factory)",
@@ -4743,7 +4753,7 @@
         "1",
         "Short address",
         "3",
-        "Factory default; owner uses long 1001."
+        "Factory default: 3. I use long address 1001."
       ],
       [
         "17 / 18",
@@ -4755,7 +4765,7 @@
         "29",
         "Configuration",
         "\u2014",
-        "Ensure long-address mode and correct alternate end lighting; installed value not supplied."
+        "Long-address mode and alternate end lighting."
       ],
       [
         "61",
@@ -4770,7 +4780,7 @@
         "Published default F0; alternate F3 or F5 only if deliberately configured."
       ]
     ],
-    "cvSource": "Published Kato instruction-sheet defaults, not readback. Long address 1001 is from JMRI; no numeric installed CV values supplied.",
+    "cvSource": "Published Kato instruction-sheet defaults; my long address is 1001 in JMRI.",
     "volume": [],
     "lights": [
       [
@@ -4786,7 +4796,7 @@
       [
         "Interior illumination",
         "Independent light boards",
-        "Not an FL12 output; no separate decoder recorded."
+        "Not controlled by the FL12."
       ]
     ],
     "bench": [
@@ -4819,7 +4829,7 @@
       [
         "Function control",
         "CV61 / CV64",
-        "FL12 manual: transponding on/off via CV61; function choice F0, F3 or F5 via CV64. Owner\u2019s actual values not supplied."
+        "FL12 manual: transponding on/off via CV61; function choice F0, F3 or F5 via CV64. "
       ],
       [
         "Programming limitation",
@@ -4875,7 +4885,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -4978,7 +4988,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -5081,7 +5091,7 @@
         "Lighted dining table fixtures and lounge fireplace/entrance lighting; molded lounge piano and room partitions [13]"
       ],
       [
-        "Owner custom work",
+        "My custom work",
         "Interior painting and car-specific printed decor, documented during December 2026 project."
       ],
       [
@@ -5146,7 +5156,7 @@
   }
 };
   for (const key of Object.keys(profiles)) {
-    const k = Number(key);
+    const k = start + Number(key) - 628;
     trainDetailData[k] = details[key];
     fullRosterAdded.delete(k);
     b2Profile[k] = profiles[key];
@@ -5155,7 +5165,7 @@
   // The seven intermediate cars reuse the actual imported trainset photograph only,
   // not a misleading end-car avatar. If the import is absent, use the normal missing-image state.
   window.addEventListener("DOMContentLoaded", function () {
-    const leadMedia = window.collectionMedia[data[628].mediaKey];
+    const leadMedia = window.collectionMedia[data[start].mediaKey];
     if (leadMedia?.photo) {
       window.collectionMedia["shikishima-10-1447-set-photo"] = {photo: leadMedia.photo, imageNote: "Shared trainset reference (not individual car)"};
       render();
@@ -5167,8 +5177,8 @@
 // December 26, 2026 - Con-Cor 1601C Baby Ruth chemical tank car.
 (function () {
   "use strict";
-  const k = 638;
-  if (data.length !== k || data.some(d => d.scale === "N" && d.road === "GATX" && d.number === "12578" && String(d.catalog).includes("1601C"))) {
+  const k = data.length;
+  if (data.some(d => d.scale === "N" && d.road === "GATX" && d.number === "12578" && String(d.catalog).includes("1601C"))) {
     throw new Error("Unexpected Baby Ruth tank car baseline; no record added.");
   }
   addRollingStock({
@@ -5183,7 +5193,7 @@
     qty: 1,
     modelMotor: "absent",
     searchAliases: "General American Transportation GATX Baby Ruth Curtiss Candy Con Cor Kato 1601 C",
-    comments: "N scale Con-Cor/Kato 1601C (0001-01601C), GATX #12578, Baby Ruth chemical tank car. Collector catalog listing identifies the nominal length as 46 ft; American billboard decoration. Exact prototype dimensions and load not established."
+    comments: "N scale Con-Cor/Kato 1601C (0001-01601C), GATX #12578, Baby Ruth chemical tank car. Collector catalog listing identifies the nominal length as 46 ft; American billboard decoration."
   });
   // Use the normal rolling-stock filename convention; show the image only when present.
   const photo = "images/n_concor_1601C_gatx-12578_tank.jpg";
