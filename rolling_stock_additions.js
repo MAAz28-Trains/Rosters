@@ -154,6 +154,15 @@ addRollingStock({
   comments: "N Scale MDC / Roundhouse #8852 — 50' Mill Gondola, Burlington Northern Railgon patch #350419 (BN)."
 }, "images/n_roundhouse_8852_bn-350419_gondola.jpg");
 
+// Roundhouse Atchison, Topeka & Santa Fe 50' Boxcar (#15700) - added 2027-01-01
+addRollingStock({
+  scale: "N", kind: "Boxcar", road: "ATSF", number: "15700",
+  model: "Atchison, Topeka & Santa Fe 50' PS-1 Rib-Side Boxcar",
+  mfg: "Roundhouse", catalog: "Roundhouse 8126",
+  desc: "Boxcar red body, black roof, white Santa Fe circle-cross herald & yellow/white 'Super Shock Control - A smoother ride' lettering, roller bearing trucks, Micro-Trains couplers",
+  length: "50'", qty: 1,
+  comments: "N Scale MDC / Roundhouse #8126 — 50' PS-1 Rib-Side Single-Door Boxcar, Atchison, Topeka & Santa Fe #15700 (ATSF), upgraded with Micro-Trains trucks/couplers (came in mismatched #8844 jewel case)."
+}, "images/n_roundhouse_8126_atsf-15700_boxcar.jpg");
 
 // === AUTO-LINK MISSING ROLLING STOCK IMAGES ===
 (function attachMissingImages() {
